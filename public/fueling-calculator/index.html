@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fueling Station Cost Calculator: An Independent Study</title>
+<meta name="description" content="Estimate what a central athlete fueling station costs to open and run each year. Prepared for Gonzaga Athletics.">
+<style>
+  :root {
+    --navy: #041e42; --navy-2: #0b2b5a; --red: #c8102e; --ink: #14181f; --muted: #555d6b;
+    --line: #dfe3ea; --bg: #f6f7f9; --card: #ffffff;
+    --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #f2a600;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); }
+  .hero { background: var(--navy); color: #fff; border-bottom: 6px solid var(--red); }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+  .hero .wrap { padding-top: 40px; padding-bottom: 36px; }
+  .back { color: #d7deea; font-size: 14px; text-decoration: none; } .back:hover { text-decoration: underline; }
+  .kicker { text-transform: uppercase; letter-spacing: .1em; font-size: 13px; font-weight: 700; margin: 18px 0 8px; opacity: .85; }
+  h1 { font-size: clamp(28px, 4.5vw, 40px); line-height: 1.15; margin: 0 0 10px; }
+  .lede { color: #d7deea; margin: 0; max-width: 680px; font-size: 17px; }
+  main { padding-top: 24px; padding-bottom: 72px; }
+  .presets { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; align-items: center; }
+  .presets span { font-weight: 600; color: var(--navy); margin-right: 4px; }
+  .presets button { font: inherit; font-size: 14px; padding: 8px 14px; border-radius: 999px; border: 1.5px solid var(--navy); background: #fff; color: var(--navy); cursor: pointer; }
+  .presets button[aria-pressed="true"] { background: var(--navy); color: #fff; }
+  .grid { display: grid; grid-template-columns: 340px 1fr; gap: 24px; align-items: start; }
+  @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 20px 22px; }
+  .card h2 { font-size: 15px; text-transform: uppercase; letter-spacing: .08em; color: var(--navy); margin: 0 0 14px; }
+  .field { margin-bottom: 14px; }
+  .field label { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  .field label output { font-weight: 700; color: var(--navy); font-variant-numeric: tabular-nums; }
+  .field input[type=range] { width: 100%; accent-color: var(--navy); }
+  .field small { display: block; color: var(--muted); font-size: 12.5px; }
+  .group-title { font-size: 13px; font-weight: 700; color: var(--red); text-transform: uppercase; letter-spacing: .08em; margin: 18px 0 10px; }
+  .hero-num { font-size: 52px; font-weight: 800; color: var(--navy); line-height: 1.05; }
+  .hero-label { color: var(--muted); margin-bottom: 18px; }
+  .tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 22px; }
+  .tile { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+  .tile .v { font-size: 22px; font-weight: 700; color: var(--ink); }
+  .tile .l { font-size: 13px; color: var(--muted); }
+  .tile.big { border-left: 4px solid var(--red); }
+  .chart-title { font-size: 15px; font-weight: 700; margin: 4px 0 10px; color: var(--ink); }
+  .bar { display: flex; gap: 2px; height: 28px; margin-bottom: 10px; position: relative; }
+  .seg { height: 28px; border-radius: 4px; display: flex; align-items: center; padding-left: 8px; font-size: 13px; font-weight: 700; overflow: hidden; white-space: nowrap; cursor: default; outline-offset: 2px; transition: width .2s ease; }
+  .seg.dark-text { color: #14181f; } .seg.light-text { color: #fff; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13.5px; color: var(--muted); margin-bottom: 14px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  .tip { position: fixed; pointer-events: none; background: #14181f; color: #fff; font-size: 13px; padding: 6px 10px; border-radius: 6px; opacity: 0; transition: opacity .1s; z-index: 10; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 7px 4px; border-bottom: 1px solid var(--line); }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  tfoot td { font-weight: 700; border-bottom: none; }
+  .note { margin-top: 22px; font-size: 13.5px; color: var(--muted); }
+  .tabs { background: #fff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; }
+  .tabs-inner { max-width: 1000px; margin: 0 auto; padding: 0 16px; display: flex; gap: 4px; overflow-x: auto; }
+  .tabs a { flex: none; padding: 14px 14px 12px; font-weight: 600; font-size: 15px; color: var(--muted); text-decoration: none; border-bottom: 3px solid transparent; }
+  .tabs a:hover { color: var(--navy); }
+  .tabs a[aria-current="page"] { color: var(--navy); border-bottom-color: var(--red); }
+    footer { margin-top: 40px; padding-top: 16px; border-top: 3px solid var(--navy); color: var(--muted); font-size: 13.5px; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">Tool · Prepared for Gonzaga Athletics</p>
+    <h1>Fueling station cost calculator</h1>
+    <p class="lede">Estimate what a central fueling station for all student-athletes would cost to open and to run each year. Pick a starting option, then adjust the numbers.</p>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Sections">
+  <div class="tabs-inner">
+    <a href="/#overview">Overview</a>
+    <a href="/#plan">The plan</a>
+    <a href="/#framework">Framework</a>
+    <a href="/#method">Method</a>
+    <a href="/fueling-calculator/" aria-current="page">Cost calculator</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <div class="presets" role="group" aria-label="Starting option">
+    <span>Start from:</span>
+    <button type="button" data-preset="grab">Grab-and-go station</button>
+    <button type="button" data-preset="staffed" aria-pressed="true">Staffed fueling station</button>
+    <button type="button" data-preset="dining">Athlete dining hall</button>
+  </div>
+
+  <div class="grid">
+    <form class="card" id="inputs" onsubmit="return false">
+      <h2>Assumptions</h2>
+      <div class="group-title">Athletes</div>
+      <div class="field"><label for="athletes">Student-athletes <output id="o-athletes"></output></label><input type="range" id="athletes" min="100" max="700" step="5"><small>Check the exact roster count with athletics.</small></div>
+      <div class="field"><label for="usage">Share who use it on a typical day <output id="o-usage"></output></label><input type="range" id="usage" min="20" max="100" step="5"></div>
+      <div class="field"><label for="days">Days open per year <output id="o-days"></output></label><input type="range" id="days" min="60" max="300" step="5"><small>In-season plus offseason training days.</small></div>
+      <div class="group-title">Running costs</div>
+      <div class="field"><label for="food">Food cost per athlete per visit <output id="o-food"></output></label><input type="range" id="food" min="2" max="20" step="0.25"><small>Snacks and shakes ≈ $4–7; full meals ≈ $12–16.</small></div>
+      <div class="field"><label for="dietitian">Sports dietitian (salary + benefits) <output id="o-dietitian"></output></label><input type="range" id="dietitian" min="0" max="120000" step="5000"><small>Set to $0 if shared with campus or not included.</small></div>
+      <div class="field"><label for="hours">Staff hours per open day <output id="o-hours"></output></label><input type="range" id="hours" min="0" max="60" step="1"></div>
+      <div class="field"><label for="wage">Hourly wage <output id="o-wage"></output></label><input type="range" id="wage" min="15" max="30" step="0.25"><small>Washington minimum wage is about $17/hour.</small></div>
+      <div class="field"><label for="supplies">Supplies, upkeep, equipment repair <output id="o-supplies"></output></label><input type="range" id="supplies" min="0" max="100000" step="1000"></div>
+      <div class="group-title">One-time and funding</div>
+      <div class="field"><label for="setup">One-time setup (space, fridges, equipment) <output id="o-setup"></output></label><input type="number" id="setup" min="0" step="5000" inputmode="numeric" style="width:100%;font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:6px"><small>Type an amount. Presets: $50k, $175k, $5M.</small></div>
+      <div class="field"><label for="payout">Endowment payout rate <output id="o-payout"></output></label><input type="range" id="payout" min="3" max="6" step="0.25"><small>Many endowments pay out about 4–5% a year.</small></div>
+    </form>
+
+    <section class="card" aria-live="polite">
+      <h2>Estimate</h2>
+      <div class="hero-num" id="annual"></div>
+      <div class="hero-label">to run it each year</div>
+      <div class="tiles">
+        <div class="tile big"><div class="v" id="year1"></div><div class="l">to raise for year one (setup + first year)</div></div>
+        <div class="tile"><div class="v" id="endow"></div><div class="l">endowment to fund it permanently</div></div>
+        <div class="tile"><div class="v" id="perAthlete"></div><div class="l">per athlete per year</div></div>
+        <div class="tile"><div class="v" id="perDay"></div><div class="l">per open day</div></div>
+      </div>
+
+      <div class="chart-title">Yearly running cost by category</div>
+      <div class="bar" id="bar" role="img"></div>
+      <div class="legend" id="legend"></div>
+      <table aria-label="Yearly running cost by category">
+        <thead><tr><th>Category</th><th class="n">Per year</th><th class="n">Share</th></tr></thead>
+        <tbody id="tbody"></tbody>
+        <tfoot><tr><td>Total</td><td class="n" id="total"></td><td class="n">100%</td></tr></tfoot>
+      </table>
+      <p class="note">These are planning estimates based on typical costs, not Gonzaga budget figures. Replace them with real numbers (roster size, food-service vendor pricing, available space) as they become available.</p>
+    </section>
+  </div>
+
+  <footer>An independent student project, not an official Gonzaga University or Gonzaga Athletics publication.</footer>
+</main>
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+const PRESETS = {
+  grab:    { athletes: 325, usage: 60, days: 190, food: 4.00,  dietitian: 0,     hours: 6,  wage: 17.50, supplies: 10000, setup: 50000,   payout: 4.5 },
+  staffed: { athletes: 325, usage: 70, days: 190, food: 5.50,  dietitian: 80000, hours: 10, wage: 17.50, supplies: 15000, setup: 175000,  payout: 4.5 },
+  dining:  { athletes: 325, usage: 85, days: 190, food: 14.00, dietitian: 90000, hours: 40, wage: 19.00, supplies: 60000, setup: 5000000, payout: 4.5 }
+};
+const CATS = [
+  { key: 'food',      name: 'Food',                 color: 'var(--s1)', text: 'light-text' },
+  { key: 'dietitian', name: 'Sports dietitian',     color: 'var(--s2)', text: 'dark-text' },
+  { key: 'staff',     name: 'Staff wages',          color: 'var(--s3)', text: 'dark-text' },
+  { key: 'supplies',  name: 'Supplies and upkeep',  color: 'var(--s4)', text: 'dark-text' }
+];
+const $ = id => document.getElementById(id);
+const usd = n => '$' + Math.round(n).toLocaleString('en-US');
+const short = n => n >= 1e6 ? '$' + (n / 1e6).toFixed(n >= 1e7 ? 0 : 1) + 'M' : n >= 1e3 ? '$' + Math.round(n / 1e3) + 'k' : usd(n);
+const fmt = {
+  athletes: v => v, usage: v => v + '%', days: v => v, food: v => '$' + (+v).toFixed(2),
+  dietitian: v => usd(v), hours: v => v, wage: v => '$' + (+v).toFixed(2), supplies: v => usd(v),
+  setup: v => short(+v), payout: v => (+v).toFixed(2).replace(/0$/, '') + '%'
+};
+const fields = Object.keys(fmt);
+
+function applyPreset(name) {
+  const p = PRESETS[name];
+  fields.forEach(f => { $(f).value = p[f]; });
+  document.querySelectorAll('[data-preset]').forEach(b => b.setAttribute('aria-pressed', b.dataset.preset === name));
+  update();
+}
+
+function update() {
+  const v = {}; fields.forEach(f => { v[f] = +$(f).value; $('o-' + f).textContent = fmt[f](v[f]); });
+  const parts = {
+    food: v.athletes * (v.usage / 100) * v.days * v.food,
+    dietitian: v.dietitian,
+    staff: v.hours * v.days * v.wage,
+    supplies: v.supplies
+  };
+  const annual = Object.values(parts).reduce((a, b) => a + b, 0);
+  $('annual').textContent = usd(annual);
+  $('year1').textContent = usd(annual + v.setup);
+  $('endow').textContent = short(annual / (v.payout / 100));
+  $('perAthlete').textContent = usd(annual / v.athletes);
+  $('perDay').textContent = usd(annual / v.days);
+  $('total').textContent = usd(annual);
+
+  const bar = $('bar'); bar.innerHTML = '';
+  const legend = $('legend'); legend.innerHTML = '';
+  const tbody = $('tbody'); tbody.innerHTML = '';
+  const labelParts = [];
+  CATS.forEach(c => {
+    const amt = parts[c.key], share = annual ? amt / annual : 0, pct = Math.round(share * 100) + '%';
+    labelParts.push(`${c.name} ${usd(amt)} (${pct})`);
+    tbody.insertAdjacentHTML('beforeend', `<tr><td>${c.name}</td><td class="n">${usd(amt)}</td><td class="n">${pct}</td></tr>`);
+    legend.insertAdjacentHTML('beforeend', `<span><i style="background:${c.color}"></i>${c.name}</span>`);
+    if (amt <= 0) return;
+    const seg = document.createElement('div');
+    seg.className = 'seg ' + c.text; seg.style.background = c.color; seg.style.flex = share + ' 1 0';
+    seg.tabIndex = 0; seg.setAttribute('aria-label', `${c.name}: ${usd(amt)}, ${pct}`);
+    seg.dataset.tip = `${c.name}: ${usd(amt)} · ${pct}`;
+    bar.appendChild(seg);
+    requestAnimationFrame(() => { if (seg.offsetWidth >= 44) seg.textContent = pct; });
+  });
+  bar.setAttribute('aria-label', 'Yearly running cost: ' + labelParts.join('; '));
+}
+
+const tip = $('tip');
+function showTip(e) { const s = e.target.closest('.seg'); if (!s) return hideTip();
+  tip.textContent = s.dataset.tip; tip.style.opacity = 1;
+  const r = s.getBoundingClientRect(), x = e.clientX ?? (r.left + r.width / 2), y = e.clientY ?? r.top;
+  tip.style.left = Math.min(x + 12, innerWidth - tip.offsetWidth - 8) + 'px'; tip.style.top = (y - 38) + 'px'; }
+function hideTip() { tip.style.opacity = 0; }
+$('bar').addEventListener('mousemove', showTip);
+$('bar').addEventListener('mouseleave', hideTip);
+$('bar').addEventListener('focusin', showTip);
+$('bar').addEventListener('focusout', hideTip);
+
+fields.forEach(f => $(f).addEventListener('input', () => {
+  document.querySelectorAll('[data-preset]').forEach(b => b.setAttribute('aria-pressed', 'false')); update(); }));
+document.querySelectorAll('[data-preset]').forEach(b => b.addEventListener('click', () => applyPreset(b.dataset.preset)));
+applyPreset('staffed');
+</script>
+</body>
+</html>

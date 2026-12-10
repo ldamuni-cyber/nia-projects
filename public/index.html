@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fueling Gonzaga Athletes: An Independent Study</title>
 <meta name="description" content="An independent student study prepared for Gonzaga Athletics: following the money through a D1 athletic department, starting with student-athlete fueling.">
+<script>document.documentElement.classList.add('js')</script>
 <style>
   :root {
     --navy: #041e42; --navy-2: #0b2b5a; --red: #c8102e; --ink: #14181f; --muted: #555d6b;
@@ -45,6 +46,17 @@
   ol.steps li::before { content: counter(s); position: absolute; left: 18px; top: 14px; width: 26px; height: 26px; border-radius: 50%; background: var(--navy); color: #fff; font-size: 13px; font-weight: 700; display: grid; place-items: center; }
   ol.steps b { display: block; color: var(--navy); }
   ol.steps span { color: var(--muted); font-size: 15px; }
+  a.tool { display: block; text-decoration: none; color: inherit; background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--red); border-radius: 8px; padding: 16px 20px; }
+  a.tool:hover { border-color: var(--navy); border-left-color: var(--red); }
+  a.tool b { display: block; color: var(--navy); font-size: 17px; }
+  a.tool span { color: var(--muted); font-size: 15px; }
+  .tabs { background: #fff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; }
+  .tabs-inner { max-width: 880px; margin: 0 auto; padding: 0 16px; display: flex; gap: 4px; overflow-x: auto; }
+  .tabs a { flex: none; padding: 14px 14px 12px; font-weight: 600; font-size: 15px; color: var(--muted); text-decoration: none; border-bottom: 3px solid transparent; }
+  .tabs a:hover { color: var(--navy); }
+  .tabs a[aria-current="page"] { color: var(--navy); border-bottom-color: var(--red); }
+  .js .panel { display: none; } .js .panel.active { display: block; }
+  .panel > h2:first-child { margin-top: 40px; }
   footer { margin-top: 64px; padding-top: 20px; border-top: 3px solid var(--navy); color: var(--muted); font-size: 14px; }
   @media (max-width: 560px) { .area { grid-template-columns: 28px 1fr; } .area .tag { grid-row: auto; grid-column: 2; justify-self: start; margin-top: 6px; } }
 </style>
@@ -62,16 +74,32 @@
   </div>
 </header>
 
+<nav class="tabs" aria-label="Sections">
+  <div class="tabs-inner">
+    <a href="#overview" data-tab="overview">Overview</a>
+    <a href="#plan" data-tab="plan">The plan</a>
+    <a href="#framework" data-tab="framework">Framework</a>
+    <a href="#method" data-tab="method">Method</a>
+    <a href="/fueling-calculator/">Cost calculator</a>
+  </div>
+</nav>
+
 <main>
-  <section>
+  <section class="panel" id="overview">
     <h2>Where we start: athlete fueling</h2>
     <div class="problem">
       <p>Gonzaga student-athletes no longer have a dedicated place to get fueled around practice and competition. Many peer programs now offer athlete dining or fueling stations, and recruits notice the difference.</p>
       <p>This project measures how much the gap affects athletes, finds out why it exists, compares realistic ways to close it, and estimates what each option would cost and how it could be funded.</p>
     </div>
+
+    <h2>Tools</h2>
+    <a class="tool" href="/fueling-calculator/">
+      <b>Fueling station cost calculator →</b>
+      <span>Estimate what a central fueling station would cost to open and run each year, from a grab-and-go station to a full athlete dining hall.</span>
+    </a>
   </section>
 
-  <section>
+  <section class="panel" id="plan">
     <h2>The plan</h2>
     <ol class="steps">
       <li><b>Survey every team</b><span>A short, anonymous survey of Gonzaga student-athletes across all sports on fueling, schedules and what would help most.</span></li>
@@ -82,7 +110,7 @@
     </ol>
   </section>
 
-  <section>
+  <section class="panel" id="framework">
     <h2>The framework</h2>
     <p class="section-intro">Money moves through four internal stages in an athletic department. A fifth area is outside pressure on all of them. The tag shows how good today's tools are. Fueling sits mostly in Allocate, Align and Pressure.</p>
     <div class="areas">
@@ -115,7 +143,7 @@
     <p class="note"><b>Working hypothesis:</b> most attention goes to Generate, but Allocate, Align and Pressure have the fewest tools. That's where business analytics can add the most.</p>
   </section>
 
-  <section>
+  <section class="panel" id="method">
     <h2>The method</h2>
     <p class="section-intro">Seven steps for every problem in this study. The same method works in any industry.</p>
     <ol class="steps">
@@ -133,5 +161,16 @@
     An independent student project, not an official Gonzaga University or Gonzaga Athletics publication. Survey responses and interview notes are kept private and are never published here.
   </footer>
 </main>
+<script>
+document.documentElement.classList.add('js');
+const TABS = ['overview','plan','framework','method'];
+function showTab() {
+  const id = TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'overview';
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === id));
+  document.querySelectorAll('[data-tab]').forEach(a => a.dataset.tab === id ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current'));
+}
+addEventListener('hashchange', () => { showTab(); scrollTo({ top: 0 }); });
+showTab();
+</script>
 </body>
 </html>
