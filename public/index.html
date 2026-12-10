@@ -78,6 +78,14 @@
   .idea span { color: var(--muted); font-size: 15px; }
   #survey .problem, #revenue .problem { margin-top: 20px; }
   .problem a { color: var(--navy); font-weight: 600; }
+  ol.journey { list-style: none; margin: 0; padding: 0 0 0 28px; position: relative; display: grid; gap: 14px; }
+  ol.journey::before { content: ""; position: absolute; left: 8px; top: 8px; bottom: 8px; width: 2px; background: var(--line); }
+  ol.journey li { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 14px 18px; }
+  ol.journey li::before { content: ""; position: absolute; left: -26px; top: 18px; width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 3px solid var(--navy); }
+  ol.journey li.found { border: 2px solid var(--red); }
+  ol.journey li.found::before { background: var(--red); border-color: var(--red); }
+  ol.journey b { display: block; color: var(--navy); }
+  ol.journey span { color: var(--muted); font-size: 15px; }
   footer { margin-top: 64px; padding-top: 20px; border-top: 3px solid var(--navy); color: var(--muted); font-size: 14px; }
   @media (max-width: 560px) { .area { grid-template-columns: 28px 1fr; } .area .tag { grid-row: auto; grid-column: 2; justify-self: start; margin-top: 6px; } }
 </style>
@@ -109,6 +117,14 @@
 
 <main>
   <section class="panel" id="overview">
+    <h2>How I got here</h2>
+    <ol class="journey">
+      <li><b>Started broad</b><span>I set out to understand the problems inside D1 athletic departments and how they connect to funding: where money comes from, how it gets split between sports, and where it doesn't match what teams actually need.</span></li>
+      <li><b>Built a framework and asked questions</b><span>I mapped money through a department in five areas (see the Framework tab) and talked with athletic administrators, student-athletes and alumni about where it really hurts.</span></li>
+      <li><b>Followed the pain</b><span>Most attention goes to bringing in more revenue. But the problems people described most were about how money is spent: what gets funded, who gets it, and whether it matches priorities.</span></li>
+      <li class="found"><b>Found the problem: athlete fueling</b><span>One issue kept coming up in conversations with athletes, and it's one I live with too. Gonzaga student-athletes don't have a dedicated place to get fueled. It's small enough to solve, it affects every sport, and it ties directly back to funding.</span></li>
+    </ol>
+
     <h2>Where we start: athlete fueling</h2>
     <div class="problem">
       <p>Gonzaga student-athletes no longer have a dedicated place to get fueled around practice and competition. Many peer programs now offer athlete dining or fueling stations, and recruits notice the difference.</p>
