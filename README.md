@@ -4,4 +4,4 @@ Finished tools and public pages from a student research project on revenue and o
 
 - `public/`: static site, served by Cloudflare Workers (`wrangler.jsonc`)
 
-Research notes, interviews and raw data are kept private and never published here.
+Gonzaga Athletics is the named case study. Research notes, interviews, people's names and raw data are kept private and never published here.
