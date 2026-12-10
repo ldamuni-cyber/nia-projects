@@ -57,6 +57,27 @@
   .tabs a[aria-current="page"] { color: var(--navy); border-bottom-color: var(--red); }
   .js .panel { display: none; } .js .panel.active { display: block; }
   .panel > h2:first-child { margin-top: 40px; }
+  .survey-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 16px; }
+  .survey-facts div { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+  .survey-facts b { display: block; color: var(--navy); font-size: 13px; text-transform: uppercase; letter-spacing: .06em; }
+  .survey-facts span { font-size: 15px; }
+  .cta { display: flex; gap: 14px; align-items: center; background: var(--navy); color: #fff; border-radius: 8px; padding: 14px 18px; margin-bottom: 8px; }
+  .cta p { margin: 0; color: #d7deea; }
+  .cta-badge { flex: none; background: var(--red); color: #fff; font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; padding: 4px 10px; border-radius: 999px; }
+  h3.q-group { font-size: 15px; text-transform: uppercase; letter-spacing: .08em; color: var(--red); margin: 26px 0 10px; }
+  h3.q-group small { text-transform: none; letter-spacing: 0; color: var(--muted); font-weight: 500; }
+  ol.qs { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 10px; }
+  ol.qs li b em { font-style: normal; color: var(--red); margin-right: 6px; }
+  ol.qs li { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; }
+  ol.qs li b { display: block; color: var(--ink); font-weight: 600; }
+  .opts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .opts i { font-style: normal; font-size: 13px; color: var(--navy); background: #eef2f8; border: 1px solid #d5ddea; border-radius: 999px; padding: 2px 10px; }
+  .ideas { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+  .idea { background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--navy); border-radius: 8px; padding: 14px 16px; }
+  .idea b { display: block; color: var(--navy); margin-bottom: 4px; }
+  .idea span { color: var(--muted); font-size: 15px; }
+  #survey .problem, #revenue .problem { margin-top: 20px; }
+  .problem a { color: var(--navy); font-weight: 600; }
   footer { margin-top: 64px; padding-top: 20px; border-top: 3px solid var(--navy); color: var(--muted); font-size: 14px; }
   @media (max-width: 560px) { .area { grid-template-columns: 28px 1fr; } .area .tag { grid-row: auto; grid-column: 2; justify-self: start; margin-top: 6px; } }
 </style>
@@ -80,7 +101,9 @@
     <a href="#plan" data-tab="plan">The plan</a>
     <a href="#framework" data-tab="framework">Framework</a>
     <a href="#method" data-tab="method">Method</a>
+    <a href="#survey" data-tab="survey">Survey</a>
     <a href="/fueling-calculator/">Cost calculator</a>
+    <a href="#revenue" data-tab="revenue">Funding ideas</a>
   </div>
 </nav>
 
@@ -157,13 +180,87 @@
     </ol>
   </section>
 
+  <section class="panel" id="survey">
+    <h2>Student-athlete fueling survey</h2>
+    <p class="section-intro">The first step in the plan: hear directly from Gonzaga student-athletes before proposing anything.</p>
+    <div class="survey-facts">
+      <div><b>Who</b><span>Every Gonzaga student-athlete, across all sports</span></div>
+      <div><b>How long</b><span>About 5 minutes, 12 questions</span></div>
+      <div><b>Privacy</b><span>Anonymous. Sport and year are optional.</span></div>
+      <div><b>How it's shared</b><span>Through teammates and SAAC</span></div>
+    </div>
+    <div class="cta">
+      <span class="cta-badge">Coming soon</span>
+      <p>The survey link will be posted here when it opens. Below is a preview of the questions.</p>
+    </div>
+
+    <h3 class="q-group">About you <small>(optional)</small></h3>
+    <ol class="qs">
+      <li><b><em>1.</em>What sport do you play?</b></li>
+      <li><b><em>2.</em>What year are you?</b><span class="opts"><i>Freshman</i><i>Sophomore</i><i>Junior</i><i>Senior</i><i>Grad</i></span></li>
+    </ol>
+    <h3 class="q-group">Current experience</h3>
+    <ol class="qs" start="3">
+      <li><b><em>3.</em>How often do you feel under-fueled before or after practice or competition?</b><span class="opts"><i>Never</i><i>Rarely</i><i>Sometimes</i><i>Often</i><i>Almost always</i></span></li>
+      <li><b><em>4.</em>Where do you usually get food around training?</b><span class="opts"><i>Dining hall</i><i>Off campus</i><i>Groceries at home</i><i>Teammates</i><i>Skip it</i><i>Other</i></span></li>
+      <li><b><em>5.</em>About how much do you spend per week on food you buy to fuel training?</b><span class="opts"><i>Under $20</i><i>$20–50</i><i>$50–100</i><i>$100+</i></span></li>
+      <li><b><em>6.</em>Have you ever skipped a meal because of cost, time, or schedule?</b><span class="opts"><i>Never</i><i>Occasionally</i><i>Regularly</i></span></li>
+    </ol>
+    <h3 class="q-group">Impact</h3>
+    <ol class="qs" start="7">
+      <li><b><em>7.</em>Has fueling affected your performance, energy, or recovery?</b><span class="opts"><i>Not at all</i><i>A little</i><i>Noticeably</i><i>Significantly</i></span></li>
+      <li><b><em>8.</em>How much does your schedule (class, practice, travel) limit your ability to eat well?</b><span class="opts"><i>1 · Not at all</i><i>2</i><i>3</i><i>4</i><i>5 · A lot</i></span></li>
+    </ol>
+    <h3 class="q-group">Solutions</h3>
+    <ol class="qs" start="9">
+      <li><b><em>9.</em>How likely would you be to use a fueling station?</b><span class="opts"><i>1 · Not likely</i><i>2</i><i>3</i><i>4</i><i>5 · Very likely</i></span></li>
+      <li><b><em>10.</em>What would matter most? (rank)</b><span class="opts"><i>Hours</i><i>Variety</i><i>Location near facilities</i><i>Cost to you</i><i>Protein and recovery options</i></span></li>
+      <li><b><em>11.</em>Do you think the current setup is fair across sports?</b><span class="opts"><i>Yes</i><i>No</i><i>Not sure</i></span></li>
+      <li><b><em>12.</em>What's one change that would help you the most?</b><span class="opts"><i>Open answer</i></span></li>
+    </ol>
+    <div class="problem">
+      <p><b>What happens with the results:</b> once about 100 athletes respond, the answers are summarized by sport. Only totals and percentages are shared, never individual responses. If some sports report worse fueling than others, that shapes which option makes sense and who it should serve first.</p>
+    </div>
+  </section>
+
+  <section class="panel" id="revenue">
+    <h2>Ways to fund it</h2>
+    <p class="section-intro">A fueling station needs a few hundred thousand dollars a year, so no single source has to carry it. These are options to explore, from quickest to longest-term. Dollar ranges are rough planning estimates.</p>
+
+    <h3 class="q-group">Quick wins</h3>
+    <div class="ideas">
+      <div class="idea"><b>Presenting sponsor</b><span>A grocery, nutrition or sports-drink brand sponsors the station ("Fueled by…"), with signage and social media. Could cover a large share of yearly food costs, possibly through in-kind product.</span></div>
+      <div class="idea"><b>Local business partners</b><span>Spokane restaurants, bakeries and farms donate food or offer discounts in exchange for recognition. Lowers the food bill, the biggest cost.</span></div>
+      <div class="idea"><b>Pool existing snack budgets</b><span>Combine what teams already spend on snacks and team food into one central budget with better buying power. Doesn't raise new money, but stretches it.</span></div>
+    </div>
+
+    <h3 class="q-group">Donor and alumni giving</h3>
+    <div class="ideas">
+      <div class="idea"><b>Former student-athlete campaign</b><span>Ask athletics alumni to fund the station they wish they'd had. A clear, tangible cause donors can see and visit.</span></div>
+      <div class="idea"><b>Class of 2027 Legacy Challenge</b><span>Every graduating senior gives $20.27. The goal is participation more than dollars: it starts a habit of giving before graduates leave.</span></div>
+      <div class="idea"><b>Giving Day goal</b><span>Make the fueling station a featured goal on the university's giving day, with team-vs-team challenges and a live progress bar.</span></div>
+      <div class="idea"><b>Naming opportunities</b><span>Name the station, the smoothie bar or a yearly "fuel fund" for a lead donor. A common way to cover setup costs.</span></div>
+    </div>
+
+    <h3 class="q-group">Longer term</h3>
+    <div class="ideas">
+      <div class="idea"><b>Endowed fuel fund</b><span>An endowment pays a set share each year, about 4–5%. Funding the station permanently would take about $7–10M, so this is a long-term goal built over time.</span></div>
+      <div class="idea"><b>Build it into the athletics budget</b><span>Treat fueling like travel or equipment: a standing line item, justified by survey data and usage numbers from a pilot.</span></div>
+      <div class="idea"><b>Tie it to recruiting</b><span>Show recruits the station and track whether it comes up in recruiting conversations. That turns it from a cost into a competitive investment.</span></div>
+    </div>
+
+    <div class="problem" style="margin-top:20px">
+      <p><b>Example funding mix for a staffed station (~$366k a year):</b> presenting sponsor and local partners ~$100k (cash and in-kind) · alumni and annual donors ~$150k · pooled team snack budgets ~$50k · athletics budget ~$66k. Adjust the totals in the <a href="/fueling-calculator/">cost calculator</a>.</p>
+    </div>
+  </section>
+
   <footer>
     An independent student project, not an official Gonzaga University or Gonzaga Athletics publication. Survey responses and interview notes are kept private and are never published here.
   </footer>
 </main>
 <script>
 document.documentElement.classList.add('js');
-const TABS = ['overview','plan','framework','method'];
+const TABS = ['overview','plan','framework','method','survey','revenue'];
 function showTab() {
   const id = TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'overview';
   document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === id));
@@ -171,6 +268,7 @@ function showTab() {
 }
 addEventListener('hashchange', () => { showTab(); scrollTo({ top: 0 }); });
 showTab();
+if (location.hash) addEventListener('load', () => setTimeout(() => scrollTo({ top: 0 }), 0));
 </script>
 </body>
 </html>
