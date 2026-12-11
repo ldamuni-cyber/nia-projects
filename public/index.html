@@ -16,7 +16,7 @@
   body { margin: 0; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); }
   .hero { background: var(--navy); color: #fff; border-bottom: 6px solid var(--red); }
   .hero-inner, main { max-width: 880px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
-  .hero-inner { padding-top: 56px; padding-bottom: 48px; }
+  .hero-inner { padding-top: 44px; padding-bottom: 36px; }
   .kicker { text-transform: uppercase; letter-spacing: .1em; font-size: 13px; font-weight: 700; margin: 0 0 10px; color: #fff; opacity: .85; }
   .kicker span { color: var(--red); background: #fff; padding: 2px 8px; border-radius: 3px; margin-right: 8px; opacity: 1; }
   h1 { font-size: clamp(30px, 5vw, 44px); line-height: 1.12; margin: 0 0 16px; letter-spacing: -.01em; }
@@ -86,6 +86,19 @@
   ol.journey li.found::before { background: var(--red); border-color: var(--red); }
   ol.journey b { display: block; color: var(--navy); }
   ol.journey span { color: var(--muted); font-size: 15px; }
+  ol.short { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  ol.short li { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--navy); border-radius: 8px; padding: 14px 18px; display: grid; grid-template-columns: 120px 1fr; gap: 12px; align-items: baseline; }
+  ol.short li.found { border-left-color: var(--red); }
+  ol.short b { color: var(--navy); text-transform: uppercase; font-size: 13px; letter-spacing: .08em; }
+  ol.short li.found b { color: var(--red); }
+  ol.short span { font-size: 17px; }
+  .links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 28px; }
+  .links a { display: block; text-decoration: none; background: var(--navy); color: #fff; border-radius: 8px; padding: 18px 20px; border-bottom: 4px solid var(--red); }
+  .links a:hover { background: var(--navy-2); }
+  .links b { display: block; font-size: 18px; }
+  .links b::after { content: " →"; }
+  .links span { color: #c9d3e3; font-size: 14px; }
+  @media (max-width: 640px) { .links { grid-template-columns: 1fr; } ol.short li { grid-template-columns: 1fr; gap: 2px; } }
   footer { margin-top: 64px; padding-top: 20px; border-top: 3px solid var(--navy); color: var(--muted); font-size: 14px; }
   @media (max-width: 560px) { .area { grid-template-columns: 28px 1fr; } .area .tag { grid-row: auto; grid-column: 2; justify-self: start; margin-top: 6px; } }
 </style>
@@ -95,11 +108,7 @@
   <div class="hero-inner">
     <p class="kicker"><span>Independent study</span>Prepared for Gonzaga Athletics</p>
     <h1>Following the money through Gonzaga Athletics</h1>
-    <p class="lede">A business analytics student-athlete project on where revenue and operations problems really sit in a D1 athletic department, and the small, practical tools that can help.</p>
-    <div class="question">
-      <strong>The question this project answers</strong>
-      What does it cost to fuel Gonzaga student-athletes, what does it cost not to, and who pays?
-    </div>
+    <p class="lede">What does it cost to fuel Gonzaga student-athletes, what does it cost not to, and who pays?</p>
   </div>
 </header>
 
@@ -117,25 +126,18 @@
 
 <main>
   <section class="panel" id="overview">
-    <h2>How I got here</h2>
-    <ol class="journey">
-      <li><b>Started broad</b><span>I set out to understand the problems inside D1 athletic departments and how they connect to funding: where money comes from, how it gets split between sports, and where it doesn't match what teams actually need.</span></li>
-      <li><b>Built a framework and asked questions</b><span>I mapped money through a department in five areas (see the Framework tab) and talked with athletic administrators, student-athletes and alumni about where it really hurts.</span></li>
-      <li><b>Followed the pain</b><span>Most attention goes to bringing in more revenue. But the problems people described most were about how money is spent: what gets funded, who gets it, and whether it matches priorities.</span></li>
-      <li class="found"><b>Found the problem: athlete fueling</b><span>One issue kept coming up in conversations with athletes, and it's one I live with too. Gonzaga student-athletes don't have a dedicated place to get fueled. It's small enough to solve, it affects every sport, and it ties directly back to funding.</span></li>
+    <h2>The short version</h2>
+    <ol class="short">
+      <li><b>The search</b><span>I set out to find problems inside D1 athletic departments and how they connect to funding.</span></li>
+      <li class="found"><b>The problem</b><span>The one athletes kept raising: Gonzaga has no dedicated place for athletes to get fueled.</span></li>
+      <li><b>The work</b><span>Measure the gap with a survey, price the fix, and find ways to fund it.</span></li>
     </ol>
 
-    <h2>Where we start: athlete fueling</h2>
-    <div class="problem">
-      <p>Gonzaga student-athletes no longer have a dedicated place to get fueled around practice and competition. Many peer programs now offer athlete dining or fueling stations, and recruits notice the difference.</p>
-      <p>This project measures how much the gap affects athletes, finds out why it exists, compares realistic ways to close it, and estimates what each option would cost and how it could be funded.</p>
+    <div class="links">
+      <a href="#survey"><b>Survey</b><span>2 minutes, anonymous</span></a>
+      <a href="/fueling-calculator/"><b>Cost calculator</b><span>What it would cost</span></a>
+      <a href="#revenue"><b>Funding ideas</b><span>Who could pay</span></a>
     </div>
-
-    <h2>Tools</h2>
-    <a class="tool" href="/fueling-calculator/">
-      <b>Fueling station cost calculator →</b>
-      <span>Estimate what a central fueling station would cost to open and run each year, from a grab-and-go station to a full athlete dining hall.</span>
-    </a>
   </section>
 
   <section class="panel" id="plan">
