@@ -92,12 +92,13 @@
   ol.short b { color: var(--navy); text-transform: uppercase; font-size: 13px; letter-spacing: .08em; }
   ol.short li.found b { color: var(--red); }
   ol.short span { font-size: 17px; }
-  .links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 28px; }
+  .links { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 28px; }
   .links a { display: block; text-decoration: none; background: var(--navy); color: #fff; border-radius: 8px; padding: 18px 20px; border-bottom: 4px solid var(--red); }
   .links a:hover { background: var(--navy-2); }
   .links b { display: block; font-size: 18px; }
   .links b::after { content: " →"; }
   .links span { color: #c9d3e3; font-size: 14px; }
+  @media (max-width: 820px) { .links { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 640px) { .links { grid-template-columns: 1fr; } ol.short li { grid-template-columns: 1fr; gap: 2px; } }
   footer { margin-top: 64px; padding-top: 20px; border-top: 3px solid var(--navy); color: var(--muted); font-size: 14px; }
   @media (max-width: 560px) { .area { grid-template-columns: 28px 1fr; } .area .tag { grid-row: auto; grid-column: 2; justify-self: start; margin-top: 6px; } }
@@ -137,6 +138,7 @@
       <a href="#survey"><b>Survey</b><span>2 minutes, anonymous</span></a>
       <a href="/fueling-calculator/"><b>Cost calculator</b><span>What it would cost</span></a>
       <a href="#revenue"><b>Funding ideas</b><span>Who could pay</span></a>
+      <a href="/simulator/"><b>Budget simulator</b><span>Revenue sharing vs. the budget</span></a>
     </div>
   </section>
 
