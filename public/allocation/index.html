@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spending by Sport: An Independent Study</title>
+<meta name="description" content="Gonzaga Athletics revenue and expenses by sport from federal EADA data, compared with unnamed Pac-12 peers. Self-reported data: a starting point for conversation, not an audit.">
+<style>
+  :root {
+    --navy: #041e42; --red: #c8102e; --ink: #14181f; --muted: #555d6b;
+    --line: #dfe3ea; --bg: #f6f7f9; --card: #ffffff;
+    --rev: #1b64be; --exp: #d97706; --range: #d5dbe5; --med: #555d6b; --gz: #041e42;
+    --good: #1d7a3e; --bad: #b3261e;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); }
+  .hero { background: var(--navy); color: #fff; border-bottom: 6px solid var(--red); }
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 0 24px; }
+  .hero .wrap { padding-top: 40px; padding-bottom: 32px; }
+  .kicker { text-transform: uppercase; letter-spacing: .1em; font-size: 13px; font-weight: 700; margin: 0 0 8px; opacity: .85; }
+  h1 { font-size: clamp(28px, 4.5vw, 40px); line-height: 1.15; margin: 0 0 10px; }
+  .lede { color: #d7deea; margin: 0; max-width: 720px; font-size: 17px; }
+  .tabs { background: #fff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; }
+  .tabs-inner { max-width: 1100px; margin: 0 auto; padding: 0 16px; display: flex; gap: 4px; overflow-x: auto; }
+  .tabs a { flex: none; padding: 14px 10px 12px; font-weight: 600; font-size: 14.5px; color: var(--muted); text-decoration: none; border-bottom: 3px solid transparent; }
+  .tabs a:hover { color: var(--navy); }
+  .tabs a[aria-current="page"] { color: var(--navy); border-bottom-color: var(--red); }
+  main { padding-top: 24px; padding-bottom: 72px; }
+  .caveat { background: #fff8e8; border: 1px solid #f0d9a8; border-radius: 8px; padding: 12px 16px; font-size: 14.5px; color: #4a3a12; margin-bottom: 20px; }
+  .caveat b { color: #3a2c08; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 20px 22px; }
+  .card + .card { margin-top: 20px; }
+  .card h2 { font-size: 15px; text-transform: uppercase; letter-spacing: .08em; color: var(--navy); margin: 0 0 6px; }
+  .card .sub { color: var(--muted); font-size: 14px; margin: 0 0 16px; max-width: 760px; }
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 20px; }
+  @media (max-width: 700px) { .tiles { grid-template-columns: 1fr; } }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; }
+  .stat .l { font-size: 13px; color: var(--muted); }
+  .stat .v { font-size: 28px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--ink); }
+  .stat .s { font-size: 13px; color: var(--muted); }
+  .key { display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px; color: var(--muted); margin: 0 0 12px; }
+  .key i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  .key i.dot { border-radius: 50%; }
+  .key i.tick { width: 3px; height: 14px; border-radius: 1px; }
+  /* Revenue vs expense rows */
+  .rows { display: grid; gap: 4px; }
+  .row { display: grid; grid-template-columns: 200px 1fr 110px; gap: 12px; align-items: center; font-size: 14px; padding: 4px 6px; border-radius: 6px; position: relative; }
+  .row:hover, .row:focus { background: #f0f3f8; outline: none; }
+  .row .name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row .val { text-align: right; font-variant-numeric: tabular-nums; }
+  .pair { display: grid; gap: 2px; }
+  .pair span { display: block; height: 10px; border-radius: 0 4px 4px 0; min-width: 2px; }
+  .pair .r { background: var(--rev); } .pair .e { background: var(--exp); }
+  .pos { color: var(--good); } .neg { color: var(--bad); }
+  @media (max-width: 620px) { .row { grid-template-columns: 120px 1fr 80px; font-size: 13px; } }
+  /* Peer comparison */
+  .seg { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .seg button { font: inherit; font-size: 14px; padding: 6px 14px; border: 1.5px solid var(--navy); border-radius: 999px; background: #fff; color: var(--navy); cursor: pointer; }
+  .seg button:hover { background: #eef2f8; }
+  .seg button[aria-pressed="true"] { background: var(--navy); color: #fff; }
+  .prow { display: grid; grid-template-columns: 200px 1fr 170px; gap: 12px; align-items: center; font-size: 14px; padding: 6px; border-radius: 6px; }
+  .prow:hover, .prow:focus { background: #f0f3f8; outline: none; }
+  .strip { position: relative; height: 22px; }
+  .strip .rg { position: absolute; top: 7px; height: 8px; background: var(--range); border-radius: 4px; }
+  .strip .md { position: absolute; top: 2px; width: 3px; height: 18px; margin-left: -1.5px; background: var(--med); border-radius: 1px; }
+  .strip .gz { position: absolute; top: 3px; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: var(--gz); box-shadow: 0 0 0 2px #fff; }
+  .prow .cmp { font-size: 13.5px; font-variant-numeric: tabular-nums; }
+  .prow .cmp small { display: block; color: var(--muted); font-size: 12.5px; }
+  .prow.na .strip { color: var(--muted); font-size: 13px; height: auto; }
+  @media (max-width: 620px) { .prow { grid-template-columns: 1fr; gap: 2px; } }
+  .tip { position: fixed; pointer-events: none; background: #fff; border: 1px solid var(--line); box-shadow: 0 4px 16px rgba(4,30,66,.12); border-radius: 8px; padding: 10px 12px; font-size: 13px; line-height: 1.45; z-index: 20; max-width: 280px; display: none; }
+  .tip b { display: block; margin-bottom: 4px; font-size: 13.5px; }
+  .tip .k { color: var(--muted); }
+  details { margin-top: 16px; font-size: 14px; }
+  summary { cursor: pointer; color: var(--navy); font-weight: 600; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 10px; }
+  th, td { text-align: left; padding: 7px 4px; border-bottom: 1px solid var(--line); }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .notes { font-size: 14px; color: var(--ink); }
+  .notes li { margin-bottom: 8px; }
+  footer { margin-top: 40px; padding-top: 16px; border-top: 3px solid var(--navy); color: var(--muted); font-size: 13.5px; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">Independent study · Gonzaga Athletics</p>
+    <h1>Spending by sport</h1>
+    <p class="lede">Are we spending in line with what each sport brings in? Gonzaga's revenue and expenses for each team, next to the range for Pac-12 peers, from federal Equity in Athletics data.</p>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Sections">
+  <div class="tabs-inner">
+    <a href="/#overview">Overview</a>
+    <a href="/#plan">The plan</a>
+    <a href="/#framework">Framework</a>
+    <a href="/#method">Method</a>
+    <a href="/#survey">Survey</a>
+    <a href="/#location">Location</a>
+    <a href="/fueling-calculator/">Cost calculator</a>
+    <a href="/simulator/">Budget simulator</a>
+    <a href="/allocation/" aria-current="page">Spending by sport</a>
+    <a href="/#revenue">Funding ideas</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <div class="caveat" role="note"><b>⚠ Self-reported data.</b> These numbers are what each school reported to the U.S. Department of Education (EADA), and they run a year or two behind. <span id="yearNote"></span> Use them to start a conversation, not as an audit.</div>
+
+  <div class="tiles" id="tiles"></div>
+
+  <section class="card">
+    <h2>Revenue vs. expenses by team</h2>
+    <p class="sub">Each Gonzaga team's reported revenue and expenses, largest budget first. Net is revenue minus expenses. Hover or tap a row for details.</p>
+    <div class="key"><span><i style="background:var(--rev)"></i>Revenue</span><span><i style="background:var(--exp)"></i>Expenses</span></div>
+    <div class="rows" id="rows"></div>
+  </section>
+
+  <section class="card">
+    <h2>Compared with Pac-12 peers</h2>
+    <p class="sub">Where each Gonzaga team sits among peer schools that sponsor the same team. Peers are the current Pac-12, unnamed, using figures from before Gonzaga joined. Each row has its own scale, so compare a dot to its own row, not across rows.</p>
+    <div class="seg" role="group" aria-label="Measure" id="seg">
+      <button type="button" data-m="exp" aria-pressed="true">Expenses</button>
+      <button type="button" data-m="rev" aria-pressed="false">Revenue</button>
+      <button type="button" data-m="net" aria-pressed="false">Net</button>
+      <button type="button" data-m="per" aria-pressed="false">Expenses per athlete</button>
+    </div>
+    <div class="key"><span><i class="dot" style="background:var(--gz)"></i>Gonzaga</span><span><i class="tick" style="background:var(--med)"></i>Peer median</span><span><i style="background:var(--range);width:22px"></i>Peer range (lowest to highest)</span></div>
+    <div id="peers"></div>
+    <details>
+      <summary>Show as a table</summary>
+      <div id="table"></div>
+    </details>
+  </section>
+
+  <section class="card">
+    <h2>How to read this</h2>
+    <ul class="notes">
+      <li><b>"Break-even" usually isn't.</b> Schools often count money from the university, student fees or the department's general budget as revenue for each team, set equal to what the team spent. That makes many teams look like they break even. <span id="evenNote"></span> A team whose revenue matches its expenses is likely being supported, not paying its own way.</li>
+      <li><b>Not every dollar is assigned to a team.</b> Some revenue and spending, such as administration, facilities or media rights, is reported for the department as a whole. That's the gap between the team totals and the department totals above.</li>
+      <li><b>Peers play football; Gonzaga doesn't.</b> That's why this page compares team by team and never compares department totals with peers.</li>
+      <li><b>Small peer groups.</b> A team appears in the peer comparison only if at least <span id="minPeers"></span> peers sponsor it, so no single school can be picked out. Peer schools are not named on this page.</li>
+      <li><b>Source:</b> <span id="source"></span>. Teams are reported separately for men and women; track and field and cross country are reported together.</li>
+    </ul>
+  </section>
+
+  <footer>An independent student project, not an official Gonzaga University or Gonzaga Athletics publication. Figures are as self-reported to the U.S. Department of Education and have not been audited.</footer>
+</main>
+
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script src="data.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const T = DATA.teams;
+
+const money = v => {
+  const a = Math.abs(v), s = v < 0 ? '−' : '';
+  if (a >= 1e6) return s + '$' + (a / 1e6).toFixed(a >= 1e7 ? 1 : 2).replace(/\.?0+$/, '') + 'M';
+  if (a >= 1e3) return s + '$' + Math.round(a / 1e3) + 'k';
+  return s + '$' + Math.round(a);
+};
+const signed = v => (v > 0 ? '+' : '') + money(v);
+const pct = v => Math.round(v * 100) + '%';
+const netCls = v => v > 0 ? 'pos' : v < 0 ? 'neg' : '';
+const value = (t, m) => m === 'rev' ? t.rev : m === 'exp' ? t.exp : m === 'net' ? t.rev - t.exp : t.exp / t.ath;
+const LABEL = { exp: 'Expenses', rev: 'Revenue', net: 'Net', per: 'Expenses per athlete' };
+
+// Text fills
+$('yearNote').textContent = `This page uses the ${DATA.year} school year, the latest available.`;
+$('source').textContent = DATA.source;
+$('minPeers').textContent = DATA.minPeers;
+const withPeers = T.filter(t => t.peer);
+const evenTotal = withPeers.reduce((a, t) => a + t.even, 0), peerTeams = withPeers.reduce((a, t) => a + t.n, 0);
+$('evenNote').textContent = `Among the peer teams compared here, ${evenTotal} of ${peerTeams} reported revenue exactly equal to expenses.`;
+
+// Tiles
+const d = DATA.dept;
+$('tiles').innerHTML = [
+  ['Total revenue', money(d.rev), `${money(d.sportRev)} reported by team, ${money(d.unallocRev)} not assigned to a team`],
+  ['Total expenses', money(d.exp), `${money(d.sportExp)} by team, ${money(d.unallocExp)} not assigned to a team`],
+  ['Net, whole department', signed(d.rev - d.exp), 'Revenue minus expenses, as reported'],
+].map(([l, v, s]) => `<div class="stat"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s}</div></div>`).join('');
+
+// Tooltip
+const tip = $('tip');
+function showTip(el, html) {
+  tip.innerHTML = html; tip.style.display = 'block';
+  const r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+  let x = Math.min(innerWidth - w - 8, Math.max(8, r.left + r.width / 2 - w / 2));
+  let y = r.top - h - 8; if (y < 8) y = r.bottom + 8;
+  tip.style.left = x + 'px'; tip.style.top = y + 'px';
+}
+const hideTip = () => { tip.style.display = 'none'; };
+function bindTips(container, html) {
+  container.querySelectorAll('[data-i]').forEach(el => {
+    const h = () => showTip(el, html(T[+el.dataset.i]));
+    el.addEventListener('mouseenter', h); el.addEventListener('focus', h);
+    el.addEventListener('mouseleave', hideTip); el.addEventListener('blur', hideTip);
+    el.addEventListener('click', h);
+  });
+}
+addEventListener('scroll', hideTip, { passive: true });
+
+// Revenue vs expenses
+const max = Math.max(...T.map(t => Math.max(t.rev, t.exp)));
+$('rows').innerHTML = T.map((t, i) => {
+  const n = t.rev - t.exp;
+  return `<div class="row" tabindex="0" data-i="${i}" aria-label="${t.team}: revenue ${money(t.rev)}, expenses ${money(t.exp)}, net ${signed(n)}">
+    <span class="name">${t.team}</span>
+    <span class="pair"><span class="r" style="width:${t.rev / max * 100}%"></span><span class="e" style="width:${t.exp / max * 100}%"></span></span>
+    <span class="val ${netCls(n)}">${signed(n)}</span></div>`;
+}).join('');
+bindTips($('rows'), t => `<b>${t.team}</b>
+  <span class="k">Revenue</span> ${money(t.rev)}<br><span class="k">Expenses</span> ${money(t.exp)}<br>
+  <span class="k">Net</span> ${signed(t.rev - t.exp)}<br><span class="k">Revenue covers</span> ${pct(t.rev / t.exp)} of expenses<br>
+  <span class="k">Athletes</span> ${t.ath} · ${money(t.exp / t.ath)} spent per athlete`);
+
+// Peer comparison
+let metric = 'exp';
+function renderPeers() {
+  const fmt = metric === 'net' ? signed : money;
+  $('peers').innerHTML = T.map((t, i) => {
+    const g = value(t, metric);
+    if (!t.peer) return `<div class="prow na"><span class="name">${t.team}</span><span class="strip">Too few peers sponsor this team to compare (${t.n} of ${DATA.nPeers}).</span><span class="cmp">${fmt(g)}</span></div>`;
+    const p = t.peer[metric], lo = Math.min(p.lo, g), hi = Math.max(p.hi, g);
+    const span = hi - lo || 1, x = v => 4 + (v - lo) / span * 92;
+    const diff = g - p.med;
+    const rel = metric === 'net' ? `${signed(diff)} vs. median` : p.med > 0 ? `${(g / p.med).toFixed(1)}× the median` : `${signed(diff)} vs. median`;
+    return `<div class="prow" tabindex="0" data-i="${i}" aria-label="${t.team}, ${LABEL[metric]}: Gonzaga ${fmt(g)}, peer median ${fmt(p.med)}, peer range ${fmt(p.lo)} to ${fmt(p.hi)}">
+      <span class="name">${t.team}</span>
+      <span class="strip"><span class="rg" style="left:${x(p.lo)}%;width:${x(p.hi) - x(p.lo)}%"></span><span class="md" style="left:${x(p.med)}%"></span><span class="gz" style="left:${x(g)}%"></span></span>
+      <span class="cmp"><b>${fmt(g)}</b> · ${rel}<small>median ${fmt(p.med)}</small></span></div>`;
+  }).join('');
+  bindTips($('peers'), t => {
+    const p = t.peer[metric], f = metric === 'net' ? signed : money;
+    return `<b>${t.team} · ${LABEL[metric]}</b><span class="k">Gonzaga</span> ${f(value(t, metric))}<br>
+      <span class="k">Peer median</span> ${f(p.med)}<br><span class="k">Peer range</span> ${f(p.lo)} to ${f(p.hi)}<br>
+      <span class="k">Peers with this team</span> ${t.n} of ${DATA.nPeers}<br>
+      <span class="k">Peers reporting revenue = expenses</span> ${t.even} of ${t.n}`;
+  });
+  $('table').innerHTML = `<table><thead><tr><th>Team</th><th class="n">Gonzaga</th><th class="n">Peer median</th><th class="n">Peer low</th><th class="n">Peer high</th><th class="n">Peers</th></tr></thead><tbody>` +
+    T.map(t => { const p = t.peer && t.peer[metric];
+      return `<tr><td>${t.team}</td><td class="n">${fmt(value(t, metric))}</td><td class="n">${p ? fmt(p.med) : '—'}</td><td class="n">${p ? fmt(p.lo) : '—'}</td><td class="n">${p ? fmt(p.hi) : '—'}</td><td class="n">${t.n}</td></tr>`; }).join('') +
+    `</tbody></table><p class="sub" style="margin-top:8px">${LABEL[metric]}. "—" means fewer than ${DATA.minPeers} peers sponsor the team.</p>`;
+}
+$('seg').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  metric = b.dataset.m;
+  $('seg').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  hideTip(); renderPeers();
+});
+renderPeers();
+</script>
+</body>
+</html>
