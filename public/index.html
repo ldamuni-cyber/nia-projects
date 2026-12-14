@@ -57,10 +57,6 @@
   .tabs a[aria-current="page"] { color: var(--navy); border-bottom-color: var(--red); }
   .js .panel { display: none; } .js .panel.active { display: block; }
   .panel > h2:first-child { margin-top: 40px; }
-  .survey-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 16px; }
-  .survey-facts div { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
-  .survey-facts b { display: block; color: var(--navy); font-size: 13px; text-transform: uppercase; letter-spacing: .06em; }
-  .survey-facts span { font-size: 15px; }
   .cta { display: flex; gap: 14px; align-items: center; background: var(--navy); color: #fff; border-radius: 8px; padding: 14px 18px; margin-bottom: 8px; }
   .cta p { margin: 0; color: #d7deea; }
   .cta-badge { flex: none; background: var(--red); color: #fff; font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; padding: 4px 10px; border-radius: 999px; }
@@ -76,7 +72,7 @@
   .idea { background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--navy); border-radius: 8px; padding: 14px 16px; }
   .idea b { display: block; color: var(--navy); margin-bottom: 4px; }
   .idea span { color: var(--muted); font-size: 15px; }
-  #survey .problem, #revenue .problem { margin-top: 20px; }
+  #revenue .problem { margin-top: 20px; }
   .problem a { color: var(--navy); font-weight: 600; }
   ol.journey { list-style: none; margin: 0; padding: 0 0 0 28px; position: relative; display: grid; gap: 14px; }
   ol.journey::before { content: ""; position: absolute; left: 8px; top: 8px; bottom: 8px; width: 2px; background: var(--line); }
@@ -92,7 +88,7 @@
   ol.short b { color: var(--navy); text-transform: uppercase; font-size: 13px; letter-spacing: .08em; }
   ol.short li.found b { color: var(--red); }
   ol.short span { font-size: 17px; }
-  .links { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 28px; }
+  .links { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 28px; }
   .links a { display: block; text-decoration: none; background: var(--navy); color: #fff; border-radius: 8px; padding: 18px 20px; border-bottom: 4px solid var(--red); }
   .links a:hover { background: var(--navy-2); }
   .links b { display: block; font-size: 18px; }
@@ -147,7 +143,6 @@
     <a href="#plan" data-tab="plan">The plan</a>
     <a href="#framework" data-tab="framework">Framework</a>
     <a href="#method" data-tab="method">Method</a>
-    <a href="#survey" data-tab="survey">Survey</a>
     <a href="#location" data-tab="location">Location</a>
     <a href="/fueling-calculator/">Cost calculator</a>
     <a href="/simulator/">Budget simulator</a>
@@ -166,7 +161,6 @@
     </ol>
 
     <div class="links">
-      <a href="#survey"><b>Survey</b><span>2 minutes, anonymous</span></a>
       <a href="/fueling-calculator/"><b>Cost calculator</b><span>What it would cost</span></a>
       <a href="#revenue"><b>Funding ideas</b><span>Who could pay</span></a>
       <a href="/simulator/"><b>Budget simulator</b><span>Revenue sharing vs. the budget</span></a>
@@ -230,42 +224,6 @@
       <li><b>Create an implementation plan</b><span>Costs, resources, timelines, responsibilities and obstacles.</span></li>
       <li><b>Measure results</b><span>KPIs that show whether the solution worked.</span></li>
     </ol>
-  </section>
-
-  <section class="panel" id="survey">
-    <h2>Student-athlete fueling survey</h2>
-    <p class="section-intro">The first step in the plan: hear directly from Gonzaga student-athletes before proposing anything.</p>
-    <div class="survey-facts">
-      <div><b>Who</b><span>Every Gonzaga student-athlete, across all sports</span></div>
-      <div><b>How long</b><span>About 2 minutes, 8 questions</span></div>
-      <div><b>Privacy</b><span>Anonymous. Sport is optional.</span></div>
-      <div><b>How it's shared</b><span>Through teammates and SAAC</span></div>
-    </div>
-    <div class="cta">
-      <span class="cta-badge">Coming soon</span>
-      <p>The survey link will be posted here when it opens. Below is a preview of the questions.</p>
-    </div>
-
-    <h3 class="q-group">About you <small>(optional)</small></h3>
-    <ol class="qs">
-      <li><b><em>1.</em>What sport do you play?</b></li>
-    </ol>
-    <h3 class="q-group">Your fueling</h3>
-    <ol class="qs">
-      <li><b><em>2.</em>How often do you feel under-fueled before or after practice or competition?</b><span class="opts"><i>Never</i><i>Rarely</i><i>Sometimes</i><i>Often</i><i>Almost always</i></span></li>
-      <li><b><em>3.</em>Have you skipped a meal because of cost, time, or schedule?</b><span class="opts"><i>Never</i><i>Occasionally</i><i>Regularly</i></span></li>
-      <li><b><em>4.</em>Has fueling affected your performance, energy, or recovery?</b><span class="opts"><i>Not at all</i><i>A little</i><i>Noticeably</i><i>Significantly</i></span></li>
-      <li><b><em>5.</em>About how much do you spend per week on food to fuel training?</b><span class="opts"><i>Under $20</i><i>$20–50</i><i>$50–100</i><i>$100+</i></span></li>
-    </ol>
-    <h3 class="q-group">A fueling station</h3>
-    <ol class="qs">
-      <li><b><em>6.</em>How likely would you be to use a fueling station?</b><span class="opts"><i>1 · Not likely</i><i>2</i><i>3</i><i>4</i><i>5 · Very likely</i></span></li>
-      <li><b><em>7.</em>What would matter most to you? (pick one)</b><span class="opts"><i>Hours</i><i>Location near facilities</i><i>Protein and recovery options</i><i>Variety</i><i>Free for athletes</i></span></li>
-      <li><b><em>8.</em>What's one change that would help you most? <small style="font-weight:400;color:var(--muted)">(optional)</small></b><span class="opts"><i>Open answer</i></span></li>
-    </ol>
-    <div class="problem">
-      <p><b>What happens with the results:</b> once about 100 athletes respond, the answers are summarized by sport. Only totals and percentages are shared, never individual responses. If some sports report worse fueling than others, that shapes which option makes sense and who it should serve first.</p>
-    </div>
   </section>
 
   <section class="panel" id="location">
@@ -401,7 +359,7 @@
 </main>
 <script>
 document.documentElement.classList.add('js');
-const TABS = ['overview','plan','framework','method','survey','location','revenue'];
+const TABS = ['overview','plan','framework','method','location','revenue'];
 function showTab() {
   const id = TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'overview';
   document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === id));
