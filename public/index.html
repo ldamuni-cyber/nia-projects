@@ -88,6 +88,18 @@
   ol.short b { color: var(--navy); text-transform: uppercase; font-size: 13px; letter-spacing: .08em; }
   ol.short li.found b { color: var(--red); }
   ol.short span { font-size: 17px; }
+  .tl { list-style: none; margin: 0; padding: 0 0 0 22px; border-left: 3px solid var(--line); }
+  .tl li { position: relative; margin: 0 0 18px; }
+  .tl li::before { content: ""; position: absolute; left: -31px; top: 5px; width: 13px; height: 13px; border-radius: 50%; background: var(--navy); box-shadow: 0 0 0 3px var(--bg); }
+  .tl li:last-child::before { background: var(--red); }
+  .tl b { display: block; color: var(--navy); font-size: 17px; }
+  .tl span { color: var(--muted); font-size: 15px; }
+  .hl { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 700px) { .hl { grid-template-columns: 1fr; } }
+  .hl h3 { margin: 0 0 8px; font-size: 15px; text-transform: uppercase; letter-spacing: .08em; }
+  .hl .high h3 { color: #1d7a3e; } .hl .low h3 { color: var(--red); }
+  .hl .idea { margin-bottom: 10px; } .hl .high .idea { border-top-color: #1d7a3e; } .hl .low .idea { border-top-color: var(--red); }
+  .panel h3.sub { font-size: 20px; color: var(--navy); margin: 36px 0 12px; }
   .links { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 28px; }
   .links a { display: block; text-decoration: none; background: var(--navy); color: #fff; border-radius: 8px; padding: 18px 20px; border-bottom: 4px solid var(--red); }
   .links a:hover { background: var(--navy-2); }
@@ -148,6 +160,7 @@
     <a href="/simulator/">Budget simulator</a>
     <a href="/allocation/">Spending by sport</a>
     <a href="#revenue" data-tab="revenue">Funding ideas</a>
+    <a href="#bmis479" data-tab="bmis479">BMIS 479</a>
   </div>
 </nav>
 
@@ -352,13 +365,74 @@
     </div>
   </section>
 
+  <section class="panel" id="bmis479">
+    <h2>BMIS 479: looking back on the semester</h2>
+    <p class="section-intro">BMIS 479 is my independent study: <i>Using Data, Technology, and Business Strategy to Solve Problems in Sports Administration</i>. This is how the semester went from start to finish, what was hard, and what I'm taking with me.</p>
+
+    <h3 class="sub">From the beginning to the end</h3>
+    <ol class="tl">
+      <li><b>A big question</b><span>I started by asking what Gonzaga Athletics' biggest problems are, across revenue, fundraising, operations and how money gets allocated. With my advisor I built a five-area framework and a seven-step method that works in any industry.</span></li>
+      <li><b>Talking to people</b><span>More than 20 phone calls with athletes, alumni, teammates, family and athletics leaders, to find where the pain actually is instead of guessing.</span></li>
+      <li><b>Finding the problem</b><span>The same issue kept coming up: Gonzaga athletes have no dedicated place to get fueled. Revenue was too big to start with. Fueling was small, measurable, and something I live with every day.</span></li>
+      <li><b>Pricing the fix</b><span>I estimated what a fueling station would cost, built a cost calculator, looked at possible spots in the Volkar Center, and listed ways to pay for it.</span></li>
+      <li><b>Following the money</b><span>I built a revenue-sharing budget simulator, then used federal EADA data to compare what each Gonzaga team brings in and spends with Pac-12 peers.</span></li>
+      <li><b>Where it ends</b><span>This site: a framework, a method, four working tools and a case built for Gonzaga Athletics. Still open: why Bulldog Bucks ended, and bringing the proposal to athletics.</span></li>
+    </ol>
+
+    <h3 class="sub">Getting Claude certified</h3>
+    <div class="problem">
+      <p>Alongside the project, I earned my Claude certification, and I used Claude throughout the semester. It helped me think through problems, turn rough call notes into a framework, keep every note and decision in one place on GitHub, and build and publish the tools on this site.</p>
+      <p>The lesson was that AI is most useful when I bring the question and the judgment. Claude could draft a framework or a chart in minutes. Deciding which problem mattered, and whether the numbers were telling the truth, was still my job.</p>
+    </div>
+
+    <h3 class="sub">The interview process</h3>
+    <div class="problem">
+      <p><b>Who I talked to:</b> more than 20 calls with current student-athletes at Gonzaga and other schools, alumni and former teammates, family, athletic directors at other Division I programs, and my advisor, who helped shape the study.</p>
+      <p><b>How I worked:</b> after each conversation I wrote down the pain points, limitations and successes I heard, and mapped each one to the framework. I scored each area from 1 (mild) to 5 (severe) and tracked how many people backed each insight, so one person's view stayed marked as tentative until others confirmed it.</p>
+      <p><b>What was hard:</b> getting to the people who hold the data. One meeting was double-booked, and the development team wouldn't meet with me. Athletics-specific budgets weren't available, so I turned to public federal data instead. I treated those limits as findings, not just obstacles.</p>
+      <p><b>Privacy:</b> interview notes and names stay private and are never published on this site.</p>
+    </div>
+
+    <h3 class="sub">Highs and lows</h3>
+    <div class="hl">
+      <div class="high">
+        <h3>▲ Highs</h3>
+        <div class="idea"><b>Finding a real problem</b><span>Hearing athletes say the same thing again and again: other programs have fueling stations and dining halls, and we don't.</span></div>
+        <div class="idea"><b>An idea that landed</b><span>My advisor backed my Class of 2027 Legacy Challenge: every senior gives $20.27 to start a habit of giving back.</span></div>
+        <div class="idea"><b>Building things that work</b><span>Four live tools on a public site: a cost calculator, a budget simulator, a location plan and spending by sport.</span></div>
+        <div class="idea"><b>Seeing the real numbers</b><span>Federal data showed men's basketball is the only Gonzaga team clearly bringing in more than it spends.</span></div>
+      </div>
+      <div class="low">
+        <h3>▼ Lows</h3>
+        <div class="idea"><b>Doors that didn't open</b><span>A double-booked meeting and a development team that wouldn't meet.</span></div>
+        <div class="idea"><b>Letting go of the big idea</b><span>Revenue and fundraising were too big for one semester. Narrowing down was hard, but it was the right call.</span></div>
+        <div class="idea"><b>Missing data</b><span>Without athletics-specific budgets, I had to rely on public, self-reported numbers that run a year or two behind.</span></div>
+        <div class="idea"><b>Still unanswered</b><span>I haven't found out why Bulldog Bucks ended, and the final proposal depends on it.</span></div>
+      </div>
+    </div>
+
+    <h3 class="sub">What this class taught me</h3>
+    <div class="problem">
+      <p>How organizations actually work, and how to find problems leadership may overlook: identify the problem, document the limits, research it, find the root cause, then build solutions and measure them. The method works for athletics, but it works for any industry.</p>
+      <p>That data and technology are only as good as the question you ask. Business analytics, AI and simple tools let one student build in weeks what used to take a team, but only once the problem was clear.</p>
+      <p>And it prepared me for what's next: an MBA and a career in athletic administration, where I want to be the person who spots problems early and brings solutions with numbers behind them.</p>
+    </div>
+
+    <h3 class="sub">My 3 biggest takeaways</h3>
+    <div class="areas">
+      <div class="area"><span class="num">1</span><div><h3>Start with a problem you live with</h3><p>I began with "fix athletics revenue" and got nowhere. Athlete fueling was something I know firsthand, can measure, and that nobody can dismiss as too big. A focused problem gets heard.</p></div></div>
+      <div class="area"><span class="num">2</span><div><h3>Limitations are findings</h3><p>When a meeting fell through or data wasn't available, that told me something about how the organization works. Writing limitations down made the research more honest and pointed me to better sources.</p></div></div>
+      <div class="area"><span class="num">3</span><div><h3>Numbers need context</h3><p>Most peer teams report revenue exactly equal to expenses, which looks like "break-even" but usually means the university covered the cost. Data and AI help you think faster. The judgment is still yours.</p></div></div>
+    </div>
+  </section>
+
   <footer>
     An independent student project by <b class="byline">Nia Damuni</b>, not an official Gonzaga University or Gonzaga Athletics publication. Interview notes are kept private and are never published here.
   </footer>
 </main>
 <script>
 document.documentElement.classList.add('js');
-const TABS = ['overview','plan','framework','method','location','revenue'];
+const TABS = ['overview','plan','framework','method','location','revenue','bmis479'];
 function showTab() {
   const id = TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'overview';
   document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === id));
